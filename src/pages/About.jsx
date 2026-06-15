@@ -2,7 +2,6 @@ function About() {
   return (
     <>
 
-      {/* Hero Section */}
       <section
         className="bg-cover bg-center py-32 px-5 text-center text-white relative"
         style={{
@@ -21,7 +20,6 @@ function About() {
         </div>
       </section>
 
-      {/* About Section */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-5 grid lg:grid-cols-2 gap-12 items-center">
 
@@ -49,7 +47,7 @@ function About() {
         </div>
       </section>
 
-      {/* Artist Section */}
+
       <section className="py-20 bg-gradient-to-br from-slate-50 to-indigo-50">
         <div className="max-w-7xl mx-auto px-5">
 
