@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   addArtworkAPI,
+  blockUserAPI,
   deleteArtworkAPI,
   getAllRequestsAPI,
   getArtworksAPI,
@@ -55,7 +56,23 @@ function AdminPage() {
       console.log(err);
     }
   };
-
+  const handleBlockUser = async (id) => {
+    const token = sessionStorage.getItem("token");
+    const reqHeader = {
+      Authorization: `Bearer ${token}`,
+    };
+    try {
+      const response = await blockUserAPI(id, reqHeader);
+      console.log(response);
+      if (response.status === 200) {
+        alert(response.data.message);
+        getAllUsers();
+      }
+    } catch (err) {
+      console.log(err);
+      alert("Action failed");
+    }
+  };
   const getAllRequests = async () => {
     const token = sessionStorage.getItem("token");
     const reqHeader = {
@@ -501,6 +518,14 @@ function AdminPage() {
                     <th className="p-4 text-sm font-semibold text-gray-700">
                       Role
                     </th>
+
+                    <th className="p-4 text-sm font-semibold text-gray-700">
+                      Status
+                    </th>
+
+                    <th className="p-4 text-sm font-semibold text-gray-700">
+                      Actions
+                    </th>
                   </tr>
                 </thead>
 
@@ -530,11 +555,36 @@ function AdminPage() {
                             {user.role}
                           </span>
                         </td>
+
+                        <td className="p-4">
+                          <span
+                            className={`px-4 py-2 rounded-full text-xs font-medium ${
+                              user.isBlocked
+                                ? "bg-red-100 text-red-700"
+                                : "bg-green-100 text-green-700"
+                            }`}
+                          >
+                            {user.isBlocked ? "Blocked" : "Active"}
+                          </span>
+                        </td>
+
+                        <td className="p-4">
+                          <button
+                            onClick={() => handleBlockUser(user._id)}
+                            className={`px-4 py-2 rounded-xl text-sm font-medium transition ${
+                              user.isBlocked
+                                ? "bg-green-100 text-green-700 hover:bg-green-200"
+                                : "bg-red-100 text-red-700 hover:bg-red-200"
+                            }`}
+                          >
+                            {user.isBlocked ? "Unblock" : "Block"}
+                          </button>
+                        </td>
                       </tr>
                     ))
                   ) : (
                     <tr>
-                      <td colSpan="5" className="text-center p-6 text-gray-500">
+                      <td colSpan="7" className="text-center p-6 text-gray-500">
                         No users found
                       </td>
                     </tr>

@@ -55,3 +55,7 @@ export const getAllRequestsAPI =(reqHeader)=>{
 export const updateRequestAPI =(id,reqBody,reqHeader)=>{
   return commonAPI("PUT",`${serverURL}/api/updaterequest/${id}`,reqBody,reqHeader)
 }
+
+export const blockUserAPI = async (id,reqHeader) => {
+  return await commonAPI("PUT",`${serverURL}/api/blockuser/${id}`,{},reqHeader);
+};
