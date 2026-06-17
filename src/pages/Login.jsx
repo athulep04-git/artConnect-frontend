@@ -17,6 +17,10 @@ function Login() {
     try{
       const response=await loginAPI(userData)
       console.log(response);
+      if(response.status==403){
+        alert("blocked by admin")
+        return
+      }
       if(response.status==200){
         sessionStorage.setItem("token",response.data.token)
         sessionStorage.setItem("existingUser",JSON.stringify(response.data.user))
@@ -28,14 +32,12 @@ function Login() {
         }else{
         navigate("/")
         }}
-      else{
-        alert("login error")
-      }
+      
     }
     catch(err){
       console.log(err);
       alert(
-    err.response.data) 
+    err?.response?.data) 
     }  
   };
   const navigate=useNavigate()
