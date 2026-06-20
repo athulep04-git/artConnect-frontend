@@ -15,7 +15,7 @@ function Pagenotfound() {
         </h1>
 
         <h2 className="text-3xl font-semibold text-white mb-3">
-          Oops! Canvas Missing 🎨
+          Oops! Canvas Missing
         </h2>
 
         <p className="text-gray-200 text-lg mb-8 max-w-xl mx-auto">
