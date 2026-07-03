@@ -19,8 +19,8 @@ function Pagenotfound() {
         </h2>
 
         <p className="text-gray-200 text-lg mb-8 max-w-xl mx-auto">
-          The artwork you’re looking for seems to have wandered off the gallery.
-          Let’s get you back to ArtConnect.
+          The page you’re looking for is not found.
+          Let’s get you back.
         </p>
 
         <div className="flex flex-wrap justify-center gap-4">
@@ -28,7 +28,7 @@ function Pagenotfound() {
             to="/"
             className="px-8 py-3 rounded-full bg-white text-violet-700 font-semibold hover:scale-105 transition"
           >
-            Back Home
+            Back
           </Link>
 
           <Link
